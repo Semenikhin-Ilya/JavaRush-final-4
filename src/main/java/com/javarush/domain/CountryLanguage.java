@@ -1,9 +1,11 @@
 package com.javarush.domain;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.annotations.Type;
 
 import java.math.BigDecimal;
+import java.sql.Types;
 
 @Entity
 @Table(schema = "world", name = "country_language")
@@ -19,8 +21,8 @@ public class CountryLanguage {
 
     private String language;
 
-    @Column(name = "is_official", columnDefinition = "BIT")
-    @Convert(converter = org.hibernate.type.NumericBooleanConverter.class)
+    @Column(name = "is_official")
+    @JdbcTypeCode(Types.BIT)
     private Boolean isOfficial;
 
     private BigDecimal percentage;

@@ -1,8 +1,10 @@
 package com.javarush.domain;
 
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
 
 import java.math.BigDecimal;
+import java.sql.Types;
 import java.util.Set;
 
 @Entity
@@ -19,8 +21,8 @@ public class Country {
 
     private String name;
 
-    @Column(name = "continent")
     @Enumerated(EnumType.ORDINAL)
+    @JdbcTypeCode(Types.INTEGER)
     private Continent continent;
 
     private String region;
